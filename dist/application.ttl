@@ -1,27 +1,27 @@
 PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
 
 <#id> a :Class ;
-  :label 'Application template'@en, "Modèle d'application"@fr, 'Anwendungsvorlage'@de, 'Uygulama şablonu'@tr;
-  :basePath '/'; # '/:version', '/:language/:version';
+  :label 'An application template'@en, "Un modèle d'application"@fr, 'Eine Anwendungsvorlage'@de, 'Uygulama şablonu'@tr;
+  :basePath '/'; # this base path implies the following actual base paths: '/:version', '/:language/:version'
   :release <#v1.0.0>.
 
 <#v1.0.0> a :VersionedClass ;
   :implements <https://vocab.qworum.net/interfaces/application.ttl#id> ;
   :version '1.0.0';
-  :property [ # qrmsw:ObjectProperty
-    :name 'contacts';
-    :type <https://site.example/classes.ttl#Contacts-1.0.0>;
-    :private true
+  :property [
+    :name 'items';
+    :schema 'https://vocab.qworum.net/schemas/object.schema.json'
   ];
   :method [
     :path 'main/';
+    :label 'Main method'@en, 'Méthode principale'@fr, 'Hauptmethode'@de, 'Ana yöntem'@tr
   ];
   :method [
-    :path 'view/';
-  ];
-  :method [
-    :path 'compose/';
-  ];
-  :method [
-    :path 'settings/';
+    :path 'view-item/';
+    :label 'View an item'@en, 'Voir un article'@fr, 'Artikel ansehen'@de, 'Ürünü görüntüle'@tr;
+    :parameter [
+      :name: 'item id';
+      :schema 'https://vocab.qworum.net/schemas/non-negative-integer.schema.json'
+    ];
+    :returns [:schema 'https://vocab.qworum.net/schemas/null.schema.json']
   ].

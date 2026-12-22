@@ -30,8 +30,11 @@ await showDocumentTitles();
 
 async function showDocumentTitles() {
   // db.clear();
-  const 
-  items = JSON.parse(db.getItem('database')).items;
+  let items = (await Qworum.getData(['@','items']))?.value;
+  if(!items){
+    items = JSON.parse(db.getItem('database')).items;
+    await Qworum.setData(['@','items'], Json(items));
+  }
 
   if(items.length === 0) ui.noitemsMessage.classList.remove('hide');
 
