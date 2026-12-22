@@ -1,0 +1,27 @@
+PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
+
+<#id> a :Class ;
+  :label 'Application template'@en, "Modèle d'application"@fr, 'Anwendungsvorlage'@de, 'Uygulama şablonu'@tr;
+  :basePath '/'; # '/:version', '/:language/:version';
+  :release <#v1.0.0>.
+
+<#v1.0.0> a :VersionedClass ;
+  :implements <https://vocab.qworum.net/interfaces/application.ttl#id> ;
+  :version '1.0.0';
+  :property [ # qrmsw:ObjectProperty
+    :name 'contacts';
+    :type <https://site.example/classes.ttl#Contacts-1.0.0>;
+    :private true
+  ];
+  :method [
+    :path 'main/';
+  ];
+  :method [
+    :path 'view/';
+  ];
+  :method [
+    :path 'compose/';
+  ];
+  :method [
+    :path 'settings/';
+  ].

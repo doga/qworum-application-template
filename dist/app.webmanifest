@@ -1,6 +1,6 @@
 {
   "name"      : "Qworum application template",
-  "short_name": "Q-App",
+  "short_name": "Qworum App",
   "start_url" : "/",
   "display"   : "standalone"
 }

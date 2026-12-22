@@ -15,13 +15,13 @@ This project has a [companion project](https://github.com/doga/qworum-applicatio
 
 This website implements a Qworum API that has 2 endpoints:
 
-- the `home` endpoint, which is an application, and
-- the `view-item` endpoint, called by `home`.
+- the `main` endpoint, which is an application, and
+- the `view-item` endpoint, called by `main`.
 
 ```mermaid
 classDiagram
     class Application {
-        +home()
+        +main()
         +Json(null) viewItem(Json itemId)
     }
 ```
@@ -30,7 +30,7 @@ Here is the directory structure:
 
 - Directories with 2-letter names such as `en` contain language-specific versions of the API endpoints.
 - `assets` contains resources used by the web pages.
-- All other directories (`home`, `view-item`) are the official endpoint paths; they are only used for redirecting API calls to language-specific endpoint versions.
+- All other directories (`main`, `view-item`) are the official endpoint paths; they are only used for redirecting API calls to language-specific endpoint versions.
 
 ## To do
 

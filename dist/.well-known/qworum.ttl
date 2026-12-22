@@ -1,0 +1,4 @@
+PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
+
+</application.ttl#id> a :Class ;
+  :label 'Application template'@en, "Modèle d'application"@fr, 'Anwendungsvorlage'@de, 'Uygulama şablonu'@tr.
