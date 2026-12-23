@@ -2,6 +2,19 @@ PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
 
 <#id> a :Class ;
   :label 'An application template'@en, "Un modèle d'application"@fr, 'Eine Anwendungsvorlage'@de, 'Uygulama şablonu'@tr;
+  :comment
+    '''
+      Template for a Qworum application. Built-in support for versioning and internationalisation/localisation (i18n/l10n). Smooth transitioning from the Document Web to Qworum's Service Web. Automatic prompting of the end-user when installing/activating the Qworum browser extension is required.
+    '''@en,
+    '''
+      Modèle d'application Qworum. Prise en charge intégrée de la gestion des versions, de l'internationalisation et de la localisation (i18n/l10n). Transition fluide entre le « Document Web » et le « Service Web » de Qworum. Invite automatiquement l'utilisateur final à installer et à activer l'extension de navigateur Qworum.
+    '''@fr,
+    '''
+      Vorlage für eine Qworum-Anwendung. Integrierte Unterstützung für Versionierung und Internationalisierung/Lokalisierung (i18n/l10n). Reibungsloser Übergang vom „Document Web“ zum „Service Web“ von Qworum. Der Endbenutzer wird automatisch aufgefordert, die Qworum-Browsererweiterung zu installieren bzw. zu aktivieren.
+    '''@de,
+    '''
+      Qworum uygulaması için şablon. Sürüm yönetimi ve uluslararasılaştırma/yerelleştirme (i18n/l10n) için yerleşik destek. Document Web’den Qworum’un Service Web’ine kesintisiz geçiş. Son kullanıcıdan Qworum tarayıcı uzantısını yüklemesini/etkinleştirmesini otomatik olarak ister.
+    '''@tr;
   :basePath '/'; # this base path implies the following actual base paths: '/:version', '/:language/:version'
   :release <#v1.0.0>.
 
@@ -10,6 +23,11 @@ PREFIX : <https://vocab.qworum.net/qrmsw.ttl#>
   :version '1.0.0';
   :property [
     :name 'items';
+    :label
+      "Items in the database"@en,
+      "Éléments dans la base de données"@fr,
+      "Elemente in der Datenbank"@de,
+      "Veritabanındaki öğeler"@tr;
     :schema 'https://vocab.qworum.net/schemas/object.schema.json'
   ];
   :method [
